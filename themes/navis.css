@@ -1,0 +1,367 @@
+/* @theme navis */
+
+/*
+  ============================================
+    Based on "godel" by Paulo Cunha (v1.0, 2023)
+    Restyled: top-aligned slides, Iosevka Charon,
+    white background, simple neutral palette with
+    small clay / slate / moss accents
+  ============================================
+*/
+
+/* Fonts first: @import url() must come before the other rules */
+@import url('https://fonts.googleapis.com/css2?family=Iosevka+Charon:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&family=Iosevka+Charon+Mono:wght@400;500&display=swap');
+
+@import "default";
+@import "schema";
+@import "structure";
+
+
+/* -------------------- PALETTE -------------------------------*/
+
+:root {
+  /* base */
+  --paper        : #ffffff;   /* white background               */
+  --paper-soft   : #f5f5f3;   /* code / table / quote fills     */
+  --line         : #e3e3df;   /* hairline dividers              */
+  --ink          : #26282b;   /* near-black text                */
+  --ink-soft     : #6b6e72;   /* secondary text                 */
+
+  /* accents: used sparingly */
+  --clay         : #a9714b;   /* emphasis (bold)                */
+  --clay-soft    : #f3e8df;
+  --slate        : #4f6488;   /* links, code, h3                */
+  --moss         : #6b8a6e;   /* list markers, quote bar        */
+
+  /* variables used by the original theme parts */
+  --bold-color               : var(--clay);
+  --italic-background-color  : var(--clay-soft);
+  --cool-list-color          : var(--moss);
+  --text-color               : var(--ink);
+  --border-color             : var(--line);
+
+  font-family: 'Iosevka Charon', 'Fira Sans Condensed', sans-serif;
+  font-weight: 400;
+  color: var(--ink);
+  background-color: var(--paper);
+}
+
+
+/* -------------------- BASE SLIDE -------------------------------*/
+
+/* Every slide starts from the top */
+section,
+section[class] {
+  justify-content: flex-start !important;
+  align-content: flex-start !important;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: 'Iosevka Charon', sans-serif;
+  padding-top: 56px;
+  letter-spacing: 0.005em;
+}
+
+section h1,
+section h2,
+section h3 {
+  font-family: 'Iosevka Charon', sans-serif;
+  font-weight: 700;
+  color: var(--ink);
+  margin-top: 0;
+}
+
+section h2 { border-bottom: 1px solid var(--line); padding-bottom: 0.15em; }
+section h3 { color: var(--slate); font-weight: 500; }
+
+h2 strong { color: var(--clay); }
+
+section strong {
+  color: var(--clay);
+  font-weight: 700;
+  padding: 0 2px;
+}
+
+section em {
+  font-style: italic;
+  background-color: var(--italic-background-color);
+  padding: 0 3px;
+  border-radius: 3px;
+}
+
+section a {
+  color: var(--slate);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--slate);
+}
+
+section ul li::marker,
+section ol li::marker {
+  color: var(--moss);
+}
+
+section blockquote {
+  border-left: 3px solid var(--moss);
+  background: var(--paper-soft);
+  color: var(--ink);
+  padding: 0.4em 0.9em;
+}
+
+section code {
+  font-family: 'Iosevka Charon Mono', monospace;
+  background: var(--paper-soft);
+  color: var(--slate);
+  padding: 0 4px;
+  border-radius: 4px;
+}
+
+section pre {
+  background: var(--paper-soft);
+  border-left: 3px solid var(--slate);
+}
+
+section pre code {
+  color: var(--ink);
+  background: transparent;
+}
+
+section table th {
+  background: var(--paper-soft);
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+
+section table td {
+  background: var(--paper);
+  border-color: var(--line);
+}
+
+section::after {            /* page number */
+  color: var(--ink-soft);
+  font-size: 0.6em;
+}
+
+header, footer {
+  color: var(--ink-soft);
+}
+
+
+/* -------------------- TITLE PAGE -------------------------------*/
+
+section.titlepage .title {
+  color: var(--ink);
+  border-bottom: 2px solid var(--clay);
+}
+
+section.titlepage .subtitle {
+  color: var(--slate);
+}
+
+section.titlepage .author,
+section.titlepage .date,
+section.titlepage .organization {
+  text-align: left;
+  color: var(--ink-soft);
+}
+
+
+/* -------------------- COVER (title slide) -------------------------------*/
+/*
+  Usage:
+    <!-- _class: cover -->
+    <!-- _paginate: skip -->
+    # Talk title
+    ## Subtitle
+    Ivan Diliso · KLEIS, University of Bari
+    ESWC 2027 — Portorož
+*/
+
+section.cover {
+  display: flex;
+  flex-direction: column;
+  padding: 90px 90px 64px 110px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* thin clay bar on the left edge + faint dot grid in the corner */
+section.cover::before {
+  content: "";
+  position: absolute;
+  top: 0; right: 0;
+  width: 46%; height: 70%;
+  background-image: radial-gradient(var(--line) 1.6px, transparent 1.6px);
+  background-size: 22px 22px;
+  -webkit-mask-image: linear-gradient(225deg, #000 10%, transparent 75%);
+          mask-image: linear-gradient(225deg, #000 10%, transparent 75%);
+}
+
+section.cover h1 {
+  position: relative;
+  font-size: 2.3em;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 0 0 0.25em;
+  max-width: 85%;
+}
+
+/* left accent bar next to the title */
+section.cover h1::before {
+  content: "";
+  position: absolute;
+  left: -34px; top: 0.12em; bottom: 0.12em;
+  width: 6px;
+  background: var(--clay);
+}
+
+section.cover h2 {
+  font-size: 1.05em;
+  font-weight: 400;
+  color: var(--slate);
+  border: none;
+  margin: 0;
+  max-width: 80%;
+}
+
+/* author / venue lines sit at the bottom */
+section.cover p {
+  margin: 0;
+  font-size: 0.75em;
+  color: var(--ink-soft);
+}
+
+section.cover p:first-of-type {
+  margin-top: auto;
+  padding-top: 0.8em;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+section.cover p img { vertical-align: middle; margin-right: 18px; }   /* logos */
+
+
+/* -------------------- CHAPTER (section divider) -------------------------------*/
+/*
+  Usage:
+    <!-- _class: chapter -->
+    <!-- _paginate: skip -->
+    ###### 02
+    # Methods
+    How we train the model
+*/
+
+section.chapter {
+  display: flex;
+  flex-direction: column;
+  justify-content: center !important;   /* the one exception to top alignment */
+  padding: 0 110px;
+  background: var(--paper);
+  position: relative;
+  overflow: hidden;
+}
+
+/* soft band on the left with a clay edge */
+section.chapter::before {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; left: 0;
+  width: 38px;
+  background: var(--paper-soft);
+  border-right: 3px solid var(--clay);
+}
+
+/* big chapter number */
+section.chapter h6 {
+  font-family: 'Iosevka Charon Mono', monospace;
+  font-size: 4.2em;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--clay-soft);
+  -webkit-text-stroke: 1.5px var(--clay);
+  margin: 0 0 0.1em;
+  letter-spacing: -0.02em;
+}
+
+section.chapter h1 {
+  font-size: 2em;
+  color: var(--ink);
+  margin: 0;
+  border: none;
+}
+
+section.chapter p {
+  margin: 0.5em 0 0;
+  font-size: 0.85em;
+  color: var(--ink-soft);
+  max-width: 70%;
+}
+
+/* hide page numbers on cover and chapter slides even if paginate is on */
+section.cover::after,
+section.chapter::after { display: none; }
+
+
+/* -------------------- CITE -------------------------------*/
+
+section.cite {
+  --strong-color: var(--clay);
+}
+
+section.cite strong { color: var(--clay); }
+
+
+/* -------------------- TRANSITION -------------------------------*/
+
+section.transition {
+  background-color: var(--paper-soft);
+  color: var(--ink);
+}
+
+section.transition h1,
+section.transition h2 {
+  color: var(--ink);
+  border-bottom: 2px solid var(--clay);
+}
+
+section.transition strong { color: var(--clay); }
+section.transition em     { background-color: var(--clay-soft); }
+
+
+/* -------------------- TRANSITION2 -------------------------------*/
+
+section.transition2 {
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+section.transition2 h1,
+section.transition2 h2 {
+  color: var(--slate);
+  border-bottom: 2px solid var(--slate);
+}
+
+section.transition2 strong { color: var(--slate); }
+
+
+/* -------------------- BIBLIO -------------------------------*/
+
+section.biblio {
+  --text-color              : var(--ink);
+  --biblio-background-color : var(--paper);
+  --border-color            : var(--line);
+  --bold-color              : var(--clay);
+
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+section.biblio p,
+section.biblio li {
+  font-family: 'Iosevka Charon', sans-serif;
+  font-weight: 300;
+  font-size: 0.85em;
+}
+
+section.biblio strong { color: var(--clay); }
+section.biblio a      { color: var(--slate); }
