@@ -23,7 +23,7 @@
   /* base */
   --paper        : #ffffff;   /* white background               */
   --paper-soft   : #f5f5f3;   /* code / table / quote fills     */
-  --line         : #e3e3df;   /* hairline dividers              */
+  --line         : #cfcfcf;   /* hairline dividers              */
   --ink          : #26282b;   /* near-black text                */
   --ink-soft     : #6b6e72;   /* secondary text                 */
 
@@ -65,15 +65,18 @@ section h1,
 section h2,
 section h3 {
   font-family: 'Iosevka Charon', sans-serif;
-  font-weight: 700;
+  font-weight: 800;
   color: var(--ink);
   margin-top: 0;
+  font-size: 40px;
 }
 
+section h1 { border-bottom: 2px solid var(--line); margin-bottom: 0.25em; }
 section h2 { border-bottom: 1px solid var(--line); padding-bottom: 0.15em; }
 section h3 { color: var(--slate); font-weight: 500; }
 
-h2 strong { color: var(--clay); }
+h1 strong { color: var(--moss); }
+h2 strong { color: var(--moss); }
 
 section strong {
   color: var(--clay);
@@ -83,9 +86,10 @@ section strong {
 
 section em {
   font-style: italic;
-  background-color: var(--italic-background-color);
-  padding: 0 3px;
-  border-radius: 3px;
+  background-color: var(--paper);
+  color: var(--slate);
+  padding: 0 0px;
+  border-radius: 0px;
 }
 
 section a {
@@ -145,23 +149,6 @@ header, footer {
 }
 
 
-/* -------------------- TITLE PAGE -------------------------------*/
-
-section.titlepage .title {
-  color: var(--ink);
-  border-bottom: 2px solid var(--clay);
-}
-
-section.titlepage .subtitle {
-  color: var(--slate);
-}
-
-section.titlepage .author,
-section.titlepage .date,
-section.titlepage .organization {
-  text-align: left;
-  color: var(--ink-soft);
-}
 
 
 /* -------------------- COVER (title slide) -------------------------------*/
@@ -310,38 +297,6 @@ section.cite {
 
 section.cite strong { color: var(--clay); }
 
-
-/* -------------------- TRANSITION -------------------------------*/
-
-section.transition {
-  background-color: var(--paper-soft);
-  color: var(--ink);
-}
-
-section.transition h1,
-section.transition h2 {
-  color: var(--ink);
-  border-bottom: 2px solid var(--clay);
-}
-
-section.transition strong { color: var(--clay); }
-section.transition em     { background-color: var(--clay-soft); }
-
-
-/* -------------------- TRANSITION2 -------------------------------*/
-
-section.transition2 {
-  background-color: var(--paper);
-  color: var(--ink);
-}
-
-section.transition2 h1,
-section.transition2 h2 {
-  color: var(--slate);
-  border-bottom: 2px solid var(--slate);
-}
-
-section.transition2 strong { color: var(--slate); }
 
 
 /* -------------------- BIBLIO -------------------------------*/
